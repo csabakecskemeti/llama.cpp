@@ -3133,6 +3133,39 @@ struct llama_model_glm5_next : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
+struct llama_model_raon1_nano : public llama_model_base {
+    llama_model_raon1_nano(const struct llama_model_params & params) : llama_model_base(params) {}
+    void load_arch_hparams(llama_model_loader & ml) override;
+    void load_arch_tensors(llama_model_loader & ml) override;
+
+    struct graph : public llm_build_delta_net_base {
+        graph(const llm_graph_params & params);
+
+        // mHC routing for one site: branch input weights, write-back weights and the stream mixing matrix
+        struct hc_route {
+            ggml_tensor * pre;  // [n_hc, n_tokens]
+            ggml_tensor * post; // [n_hc, n_tokens]
+            ggml_tensor * comb; // [n_hc (dst), n_hc (src), n_tokens]
+        };
+
+        hc_route build_hc_route(ggml_tensor * x, ggml_tensor * fn, ggml_tensor * base, int il) const;
+
+        ggml_tensor * build_stream_mean(ggml_tensor * x) const;
+
+        ggml_tensor * build_inp_per_layer();
+
+        ggml_tensor * build_rda_conv1d(llm_graph_input_rs * inp_rs, ggml_tensor * conv_states_all, ggml_tensor * conv_state_all,
+                                       int64_t qkv, ggml_tensor * x, ggml_tensor * proj_w, ggml_tensor * conv_w,
+                                       int64_t n_head_rda, int64_t n_seq_tokens, int64_t n_seqs);
+
+        ggml_tensor * build_rda_layer(ggml_tensor * cur, const llama_layer & layer, llm_graph_input_rs * inp_rs, int il);
+
+        ggml_tensor * build_mla_layer(ggml_tensor * cur, const llama_layer & layer, llm_graph_input_attn_k * inp_attn, int il);
+    };
+
+    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
+};
+
 struct llama_model_kimi_linear : public llama_model_base {
     llama_model_kimi_linear(const struct llama_model_params & params) : llama_model_base(params) {}
     void load_arch_hparams(llama_model_loader & ml) override;

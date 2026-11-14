@@ -370,6 +370,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_mimo2(params);
         case LLM_ARCH_KIMI_LINEAR:
             return new llama_model_kimi_linear(params);
+        case LLM_ARCH_RAON1_NANO:
+            return new llama_model_raon1_nano(params);
         case LLM_ARCH_KIMI_K3:
             return new llama_model_kimi_k3(params);
         case LLM_ARCH_KIMI_K31:
@@ -3689,6 +3691,7 @@ llama_rope_type llama_model_rope_type(const llama_model * model) {
         case LLM_ARCH_NEMOTRON_H_MOE:
         case LLM_ARCH_METIS16:
         case LLM_ARCH_KIMI_LINEAR:
+        case LLM_ARCH_RAON1_NANO:
         case LLM_ARCH_KIMI_K3:
         case LLM_ARCH_KIMI_K31:
         case LLM_ARCH_GLM5_NEXT:

@@ -515,6 +515,9 @@ struct llama_hparams {
 
     // dimension of the rolling state embeddings
     // corresponds to Mamba's conv_states size or RWKV's token_shift states size
+    // head count of the KDA (recurrent) layers
+    uint32_t n_head_kda() const;
+
     uint32_t n_embd_r() const;
 
     // dimension of the recurrent state embeddings

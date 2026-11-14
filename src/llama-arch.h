@@ -165,6 +165,7 @@ enum llm_arch {
     LLM_ARCH_MAINCODER,
     LLM_ARCH_MAION_CODER,
     LLM_ARCH_KIMI_LINEAR,
+    LLM_ARCH_RAON1_NANO,
     LLM_ARCH_KIMI_K3,
     LLM_ARCH_KIMI_K31,
     LLM_ARCH_GLM5_NEXT,
@@ -659,6 +660,7 @@ enum llm_tensor {
     LLM_TENSOR_SSM_G_A,             // kimi: output gate projection A
     LLM_TENSOR_SSM_G_B,             // kimi: output gate projection B
     LLM_TENSOR_SSM_G,               // kimi-k3: full-rank KDA gate
+    LLM_TENSOR_SSM_BETA_W,          // raon1-nano: RDA write gate delta
     LLM_TENSOR_ATTN_RES_SCORE,      // kimi-k3: fused res_norm*res_proj (pre-attn)
     LLM_TENSOR_FFN_RES_SCORE,       // kimi-k3: fused res_norm*res_proj (pre-ffn)
     LLM_TENSOR_OUTPUT_RES_SCORE,    // kimi-k3: fused res_norm*res_proj (final)

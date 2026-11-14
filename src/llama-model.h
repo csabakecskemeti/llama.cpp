@@ -594,6 +594,7 @@ struct llama_layer {
 
     // kimi-k3
     struct ggml_tensor * ssm_g           = nullptr; // full-rank KDA gate (replaces ssm_g_a/ssm_g_b)
+    struct ggml_tensor * ssm_beta_w      = nullptr; // raon1-nano: write gate is sigmoid(beta + beta_w)
     struct ggml_tensor * attn_res_score  = nullptr; // fused res_norm*res_proj, pre-attention
     struct ggml_tensor * ffn_res_score   = nullptr; // fused res_norm*res_proj, pre-FFN
     struct ggml_tensor * ffn_routed_down = nullptr; // latent MoE: n_embd -> n_expert_latent
